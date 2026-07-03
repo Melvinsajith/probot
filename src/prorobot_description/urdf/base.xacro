@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Base Footprint -->
+
+    <link name="base_footprint"/>
+
+    <!-- Base Link -->
+
+    <link name="base_link">
+
+        <inertial>
+
+            <origin xyz="0 0 0"/>
+
+            <mass value="4"/>
+
+            <inertia
+                ixx="0.02"
+                iyy="0.03"
+                izz="0.04"
+                ixy="0"
+                ixz="0"
+                iyz="0"/>
+
+        </inertial>
+
+    </link>
+
+    <joint name="base_joint"
+           type="fixed">
+
+        <parent link="base_footprint"/>
+
+        <child link="base_link"/>
+
+        <origin xyz="0 0 0.05"/>
+
+    </joint>
+
+    <!-- Chassis -->
+
+    <link name="chassis">
+
+        <visual>
+
+            <geometry>
+
+                <box size="0.28 0.22 0.10"/>
+
+            </geometry>
+
+            <material name="white"/>
+
+        </visual>
+
+        <collision>
+
+            <geometry>
+
+                <box size="0.28 0.22 0.10"/>
+
+            </geometry>
+
+        </collision>
+
+    </link>
+
+    <joint name="chassis_joint"
+           type="fixed">
+
+        <parent link="base_link"/>
+
+        <child link="chassis"/>
+
+    </joint>
+
+</robot>
